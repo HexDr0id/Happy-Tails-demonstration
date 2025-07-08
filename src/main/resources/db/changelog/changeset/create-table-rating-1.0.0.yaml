@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 7
+      author: Alexander
+      changes:
+        - createTable:
+            tableName: rating
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: false
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: one
+                  type: integer
+              - column:
+                  name: two
+                  type: integer
+              - column:
+                  name: three
+                  type: integer
+              - column:
+                  name: four
+                  type: integer
+              - column:
+                  name: five
+                  type: integer

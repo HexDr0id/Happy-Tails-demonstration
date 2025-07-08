@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: Alexander
+      changes:
+        - createTable:
+            tableName: order_prices
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: false
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: walking_price
+                  type: real
+              - column:
+                  name: furlough_price
+                  type: real
+              - column:
+                  name: dogsitter_price
+                  type: real

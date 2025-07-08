@@ -1,0 +1,23 @@
+databaseChangeLog:
+  - changeSet:
+      id: 9
+      author: Alexander
+      changes:
+        - addColumn:
+            tableName: orders
+            columns:
+              - column:
+                  name: city
+                  type: varchar(30)
+        - addColumn:
+            tableName: customer
+            columns:
+              - column:
+                  name: city
+                  type: varchar(30)
+        - addColumn:
+            tableName: employee
+            columns:
+              - column:
+                  name: city
+                  type: varchar(30)

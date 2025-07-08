@@ -1,0 +1,30 @@
+databaseChangeLog:
+  - changeSet:
+      id: 11
+      author: Alexander
+      changes:
+        - createTable:
+            tableName: rating
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: date
+                  type: date
+              - column:
+                  name: rate
+                  type: integer
+              - column:
+                  name: comment
+                  type: text
+              - column:
+                  name: employee_id
+                  type: bigint
+              - column:
+                  name: client_id
+                  type: bigint

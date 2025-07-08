@@ -1,0 +1,31 @@
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: <email_address>
+    password: <application_password>
+    properties:
+      mail.smtp:
+        auth: true
+        starttls.enable: true
+        ssl:
+          protocols: TLSv1.2
+          trust: smtp.gmail.com
+  liquibase:
+    enabled: true
+  datasource:
+    username: postgres
+    password: 123
+    url: jdbc:postgresql://localhost:5432/HappyTails
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+server:
+  port: 9000
+secret:
+  key: 269C21167FC124FA60E39C291A515C5310C7763B2739D076B2C42D1E99D590F489E448F6D8D00922A7818923193D06EE074F4BCB87D2D80B1157E13981802936
+  lifetime: 30

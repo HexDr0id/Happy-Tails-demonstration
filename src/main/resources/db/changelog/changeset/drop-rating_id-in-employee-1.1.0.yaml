@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 12
+      author: Alexander
+      changes:
+        - dropColumn:
+            tableName: employee
+            columnName: rating_id

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 8
+      author: Alexander
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: username
+                  type: varchar(100)
+              - column:
+                  name: password
+                  type: varchar(100)
+              - column:
+                  name: roles
+                  type: varchar(100)

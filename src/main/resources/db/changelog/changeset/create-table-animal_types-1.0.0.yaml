@@ -1,0 +1,21 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: Alexander
+      changes:
+        - createTable:
+            tableName: animal_types
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: false
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+              - column:
+                  name: cat
+                  type: boolean
+              - column:
+                  name: dog
+                  type: boolean

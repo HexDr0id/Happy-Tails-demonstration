@@ -1,0 +1,7 @@
+databaseChangeLog:
+  - changeSet:
+      id: 10
+      author: Alexander
+      changes:
+        - dropTable:
+            tableName: rating

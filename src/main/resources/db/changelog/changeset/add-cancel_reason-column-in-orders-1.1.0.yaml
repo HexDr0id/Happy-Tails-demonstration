@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 13
+      author: Alexander
+      changes:
+        - addColumn:
+            tableName: orders
+            columns:
+              - column:
+                  name: cancel_reason
+                  type: varchar(255)
