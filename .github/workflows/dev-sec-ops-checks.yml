@@ -1,0 +1,85 @@
+name: PR DevSecOps security checks
+on:
+    pull_request:
+        branches: [ master ]
+    push:
+        branches:
+            - master
+    workflow_dispatch:
+
+jobs:
+    semgrep-checks:
+        name: Semgrep SAST checks
+        runs-on: ubuntu-latest
+        container:
+            image: semgrep/semgrep
+        permissions:
+            contents: read
+            security-events: write
+        steps:
+            -   name: Checkout git repository
+                uses: actions/checkout@v7
+            -   name: Run semgrep checks on source code
+                run: |
+                    semgrep scan \
+                                --config auto \
+                                --severity ERROR \
+                                --error \
+                                --sarif > semgrep.sarif
+            -   name: Upload SARIF to GitHub Security
+                if: always()
+                uses: github/codeql-action/upload-sarif@v4
+                with:
+                    sarif_file: semgrep.sarif
+            -   name: Save SARIF as artifact
+                if: always()
+                uses: actions/upload-artifact@v7
+                with:
+                    name: semgrep-report
+                    path: semgrep.sarif
+
+    gitleaks-checks:
+        name: Gitleaks Secret Scan
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            security-events: write
+        steps:
+            -   name: Checkout git repository
+                uses: actions/checkout@v7
+                with:
+                    fetch-depth: 0
+            -   name: Run Gitleaks
+                uses: gitleaks/gitleaks-action@v3
+                env:
+                    GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                    GITLEAKS_ENABLE_SARIF: true
+            -   name: Upload SARIF file to GitHub Security
+                uses: github/codeql-action/upload-sarif@v4
+                if: always()
+                with:
+                    sarif_file: results.sarif
+
+    trivy-checks:
+        name: Trivy Vulnerability Scan
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            security-events: write
+        steps:
+            -   name: Checkout git repository
+                uses: actions/checkout@v7
+            -   name: Run Trivy vulnerability scanner
+                uses: aquasecurity/trivy-action@0.35.0
+                with:
+                    scan-type: 'fs'
+                    scan-ref: '.'
+                    severity: 'CRITICAL,HIGH'
+                    exit-code: '1'
+                    format: 'sarif'
+                    output: 'scan.sarif'
+            -   name: Upload SARIF file to GitHub Security
+                uses: github/codeql-action/upload-sarif@v4
+                if: always()
+                with:
+                    sarif_file: scan.sarif
